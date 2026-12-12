@@ -127,6 +127,9 @@ bindsym $mod+Shift+q kill
 # Reload configuration
 bindsym $mod+Shift+c reload
 
+# Lockscreen
+bindsym $mod+Shift+Escape exec swaylock
+
 # Exit Sway
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway and end your current session?' -B 'Yes, exit Sway' 'swaymsg exit'
 

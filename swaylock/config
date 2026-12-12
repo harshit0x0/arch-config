@@ -7,21 +7,21 @@ image=/home/harry/Downloads/images/wallpaper7.png
 scaling=fill
 effect-blur=8x3
 effect-vignette=0.5:0.5
-fade-in=0.1
+# fade-in=0.1
 
 # Typography
-font=DejaVu Sans
+font=pango:monospace 
 font-size=30
 
 # Clock and date
 clock
 timestr=%H:%M
-datestr=%A, %d %B %Y
+datestr=%d %B
 
 # Invisible indicator — retains clock and input feedback
 indicator
-indicator-radius=180
-indicator-thickness=8
+indicator-radius=250
+indicator-thickness=20
 indicator-caps-lock
 show-failed-attempts
 
