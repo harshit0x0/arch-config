@@ -1,0 +1,14 @@
+[Added Associations]
+application/pdf=brave.desktop;libreoffice.desktop;
+application/vnd.oasis.opendocument.graphics=brave-2.desktop;
+image/jpeg=qview-2.desktop;
+image/png=qview-3.desktop;qview.desktop;
+
+[Default Applications]
+application/pdf=brave.desktop;
+application/vnd.oasis.opendocument.graphics=brave-2.desktop;
+image/jpeg=qview-2.desktop;
+image/png=qview-3.desktop;
+x-scheme-handler/discord-460807638964371468=discord-460807638964371468.desktop
+x-scheme-handler/obsidian=obsidian.desktop
+x-scheme-handler/postman=Postman.desktop

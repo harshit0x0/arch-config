@@ -1,0 +1,55 @@
+# ============================================================
+# SWAYLOCK — TYPOGRAPHY
+# ============================================================
+
+# Background
+image=/home/harry/Downloads/images/wallpaper7.png
+scaling=fill
+effect-blur=8x3
+effect-vignette=0.5:0.5
+fade-in=0.1
+
+# Typography
+font=DejaVu Sans
+font-size=30
+
+# Clock and date
+clock
+timestr=%H:%M
+datestr=%A, %d %B %Y
+
+# Invisible indicator — retains clock and input feedback
+indicator
+indicator-radius=180
+indicator-thickness=8
+indicator-caps-lock
+show-failed-attempts
+
+# Text
+text-color=dae3e5
+text-clear-color=a1c6ea
+text-ver-color=bbd1ea
+text-wrong-color=507dbc
+
+# Completely transparent indicator
+inside-color=04080f00
+inside-clear-color=04080f00
+inside-ver-color=04080f00
+inside-wrong-color=04080f00
+
+ring-color=04080f00
+ring-clear-color=04080f00
+ring-ver-color=04080f00
+ring-wrong-color=04080f00
+
+line-color=04080f00
+line-clear-color=04080f00
+line-ver-color=04080f00
+line-wrong-color=04080f00
+
+# Keyboard feedback
+key-hl-color=a1c6ea
+separator-color=00000000
+bs-hl-color=507dbc
+caps-lock-key-hl-color=a1c6ea
+caps-lock-bs-hl-color=507dbc

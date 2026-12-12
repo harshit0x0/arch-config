@@ -1,0 +1,170 @@
+/* ============================================================
+   QUIET BLUE - LIGHT WAYBAR THEME
+   ============================================================ */
+
+/* Color palette */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 16px;
+    font-weight: 500;
+    min-height: 0;
+}
+
+/* Main bar */
+window#waybar {
+    background: #dae3e5;
+    color: #04080f;
+}
+
+/* Common module styling */
+#workspaces,
+#clock,
+#pulseaudio,
+#memory,
+#network,
+#battery,
+#disk,
+#tray {
+    background: #bbd1ea;
+    color: #04080f;
+
+    border: none;
+    border-radius: 12px;
+
+    margin: 6px 4px;
+    padding: 0 13px;
+}
+
+/* ------------------------------------------------------------
+   WORKSPACES
+   ------------------------------------------------------------ */
+
+#workspaces {
+    padding: 0 5px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #04080f;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 0 13px;
+    margin: 4px 3px;
+
+    transition: background 180ms ease,
+                color 180ms ease;
+}
+
+#workspaces button.focused {
+    background: #507dbc;
+    color: #04080f;
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background: #a1c6ea;
+    color: #04080f;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* Empty workspaces */
+#workspaces button.empty {
+    color: #507dbc;
+}
+
+/* Urgent workspace */
+#workspaces button.urgent {
+    background: #04080f;
+    color: #dae3e5;
+}
+
+/* ------------------------------------------------------------
+   CLOCK
+   ------------------------------------------------------------ */
+
+#clock {
+    background: #507dbc;
+    color: #04080f;
+
+    font-weight: bold;
+    padding: 0 20px;
+}
+
+/* ------------------------------------------------------------
+   SYSTEM MODULES
+   ------------------------------------------------------------ */
+
+#pulseaudio {
+    color: #04080f;
+}
+
+#memory {
+    color: #04080f;
+}
+
+#network {
+    color: #04080f;
+}
+
+#battery {
+    color: #04080f;
+}
+
+#disk {
+    color: #04080f;
+}
+
+/* Battery warnings */
+#battery.warning {
+    background: #a1c6ea;
+}
+
+#battery.critical {
+    background: #507dbc;
+    color: #04080f;
+}
+
+/* Muted audio */
+#pulseaudio.muted {
+    color: #507dbc;
+}
+
+/* Disconnected network */
+#network.disconnected {
+    color: #507dbc;
+}
+
+/* ------------------------------------------------------------
+   SYSTEM TRAY
+   ------------------------------------------------------------ */
+
+#tray {
+    padding: 0 12px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* ------------------------------------------------------------
+   TOOLTIPS
+   ------------------------------------------------------------ */
+
+tooltip {
+    background: #04080f;
+    color: #dae3e5;
+    border: 1px solid #507dbc;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #dae3e5;
+    padding: 5px;
+}

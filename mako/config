@@ -1,0 +1,67 @@
+# ============================================================
+# MAKO - NOTIFICATION CONFIGURATION
+# Theme: Quiet Blue
+# ============================================================
+
+# Appearance
+font=JetBrainsMono Nerd Font 13
+background-color=#dae3e5
+text-color=#04080f
+
+# Borders
+border-size=2
+border-color=#507dbc
+border-radius=10
+
+# Spacing
+padding=14
+margin=12
+width=600
+height=120
+
+# Position
+anchor=top-right
+
+# Behaviour
+default-timeout=5000
+ignore-timeout=0
+
+# Icons
+icons=1
+max-icon-size=48
+
+# Progress indicators
+progress-color=over #a1c6ea
+
+
+# ------------------------------------------------------------
+# URGENCY: LOW
+# ------------------------------------------------------------
+
+[urgency=low]
+background-color=#bbd1ea
+text-color=#04080f
+border-color=#a1c6ea
+default-timeout=3000
+
+
+# ------------------------------------------------------------
+# URGENCY: NORMAL
+# ------------------------------------------------------------
+
+[urgency=normal]
+background-color=#dae3e5
+text-color=#04080f
+border-color=#507dbc
+default-timeout=5000
+
+
+# ------------------------------------------------------------
+# URGENCY: CRITICAL
+# ------------------------------------------------------------
+
+[urgency=critical]
+background-color=#507dbc
+text-color=#04080f
+border-color=#04080f
+default-timeout=0

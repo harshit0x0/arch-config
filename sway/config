@@ -1,0 +1,327 @@
+# ============================================================
+# SWAY CONFIGURATION
+# ============================================================
+# Main configuration: ~/.config/sway/config
+# Reload: Mod + Shift + C
+# Reference: man 5 sway
+
+
+# ------------------------------------------------------------
+# 1. VARIABLES
+# ------------------------------------------------------------
+
+# Super / Windows key
+set $mod Mod4
+
+# Vim-style navigation
+set $left  h
+set $down  j
+set $up    k
+set $right l
+
+# Applications
+set $term foot
+set $menu wofi --show drun
+
+
+# ------------------------------------------------------------
+# 2. DISPLAYS
+# ------------------------------------------------------------
+
+# External monitor
+output HDMI-A-1 resolution 1920x1080 position 0 0
+
+# Laptop display
+output eDP-1 resolution 1920x1080 position 1920 0
+
+# Find display names: swaymsg -t get_outputs
+
+
+# ------------------------------------------------------------
+# 3. STARTUP APPLICATIONS
+# ------------------------------------------------------------
+
+# Status bar and notifications
+exec waybar
+exec mako
+
+# Wallpaper
+exec swaybg -i /home/harry/Downloads/images/wallpaper6.png -m fill
+
+# Clipboard history
+exec wl_paste --type text --watch cliphist store
+
+# Postman Agent
+exec /opt/Postman\ Agent/Postman\ Agent
+
+# Personal development server
+exec ~/myscripts/runMySite.sh
+
+
+# ------------------------------------------------------------
+# 4. INPUT DEVICES
+# ------------------------------------------------------------
+
+input type:touchpad {
+    dwt enabled
+    tap enabled
+    tap_button_map lrm
+    natural_scroll enabled
+    middle_emulation enabled
+}
+
+
+# ------------------------------------------------------------
+# 5. WINDOW APPEARANCE
+# ------------------------------------------------------------
+
+font pango:monospace 12
+
+# Window borders
+smart_borders on
+
+
+# ============================================================
+# WINDOW COLORS — QUIET BLUE
+# ============================================================
+
+# Theme colors
+set $ink       #04080f
+set $blue      #507dbc
+set $powder    #a1c6ea
+set $palesky   #bbd1ea
+set $alabaster #dae3e5
+
+# Window color format:
+# border | background | text | indicator | child_border
+
+# Focused window
+client.focused          $blue      $ink       $alabaster $powder $blue
+
+# Focused window, inactive
+client.focused_inactive $palesky   $ink       $ink       $blue   $palesky
+
+# Unfocused window
+client.unfocused        $ink       $ink       $alabaster $ink    $ink
+
+# Urgent window
+client.urgent           $blue      $blue      $ink       $powder $powder
+
+
+# ------------------------------------------------------------
+# 6. BASIC KEYBINDINGS
+# ------------------------------------------------------------
+
+# Open terminal
+bindsym $mod+Return exec $term
+
+# Open application launcher
+bindsym $mod+d exec $menu
+
+# Close focused window
+bindsym $mod+Shift+q kill
+
+# Reload configuration
+bindsym $mod+Shift+c reload
+
+# Exit Sway
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway and end your current session?' -B 'Yes, exit Sway' 'swaymsg exit'
+
+# Drag and resize floating windows
+floating_modifier $mod normal
+
+
+# ------------------------------------------------------------
+# 7. WINDOW NAVIGATION
+# ------------------------------------------------------------
+
+# Move focus using Vim keys
+bindsym $mod+$left  focus left
+bindsym $mod+$down  focus down
+bindsym $mod+$up    focus up
+bindsym $mod+$right focus right
+
+# Move focus using arrow keys
+bindsym $mod+Left  focus left
+bindsym $mod+Down  focus down
+bindsym $mod+Up    focus up
+bindsym $mod+Right focus right
+
+# Move windows using Vim keys
+bindsym $mod+Shift+$left  move left
+bindsym $mod+Shift+$down  move down
+bindsym $mod+Shift+$up    move up
+bindsym $mod+Shift+$right move right
+
+# Move windows using arrow keys
+bindsym $mod+Shift+Left  move left
+bindsym $mod+Shift+Down  move down
+bindsym $mod+Shift+Up    move up
+bindsym $mod+Shift+Right move right
+
+
+# ------------------------------------------------------------
+# 8. WORKSPACES
+# ------------------------------------------------------------
+
+# Switch to workspace
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+# Move focused window to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+
+# ------------------------------------------------------------
+# 9. WINDOW LAYOUT
+# ------------------------------------------------------------
+
+# Split windows
+bindsym $mod+b splith
+bindsym $mod+Shift+V splitv
+
+# Change layout
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# Fullscreen
+bindsym $mod+f fullscreen
+
+# Toggle floating mode
+bindsym $mod+Shift+space floating toggle
+
+# Switch focus between tiling and floating windows
+bindsym $mod+space focus mode_toggle
+
+# Focus parent container
+bindsym $mod+a focus parent
+
+
+# ------------------------------------------------------------
+# 10. SCRATCHPAD
+# ------------------------------------------------------------
+
+# Send focused window to scratchpad
+bindsym $mod+Shift+minus move scratchpad
+
+# Show or cycle through scratchpad windows
+bindsym $mod+minus scratchpad show
+
+
+# ------------------------------------------------------------
+# 11. RESIZE MODE
+# ------------------------------------------------------------
+
+mode "resize" {
+    # Resize using Vim keys
+    bindsym $left  resize shrink width 10px
+    bindsym $right resize grow width 10px
+    bindsym $up    resize shrink height 10px
+    bindsym $down  resize grow height 10px
+
+    # Resize using arrow keys
+    bindsym Left  resize shrink width 10px
+    bindsym Right resize grow width 10px
+    bindsym Up    resize shrink height 10px
+    bindsym Down  resize grow height 10px
+
+    # Leave resize mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+# Enter resize mode
+bindsym $mod+r mode "resize"
+
+
+# ------------------------------------------------------------
+# 12. VOLUME AND BRIGHTNESS
+# ------------------------------------------------------------
+
+# Volume
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_SOURCE@ toggle
+
+# Screen brightness
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+
+# ------------------------------------------------------------
+# 13. SCREENSHOTS
+# ------------------------------------------------------------
+
+# Full screen screenshot
+bindsym Print exec sh -c 'grim ~/ss/$(date +%F_%T).png && notify-send "Screenshot saved"'
+
+# Select an area and save screenshot
+bindsym Shift+Print exec sh -c 'grim -g "$(slurp)" ~/Pictures/$(date +%F_%T).png && notify-send "Screenshot saved"'
+
+# Select an area and copy to clipboard
+bindsym Ctrl+Print exec sh -c 'grim -g "$(slurp)" - | wl-copy && notify-send "Screenshot copied to clipboard"'
+
+
+# ------------------------------------------------------------
+# 14. CLIPBOARD
+# ------------------------------------------------------------
+
+# Browse clipboard history
+bindsym $mod+v exec sh -c 'cliphist list | wofi --dmenu | cliphist decode | wl-copy'
+
+
+# ------------------------------------------------------------
+# 15. WINDOW SPACING
+# ------------------------------------------------------------
+
+gaps inner 8
+gaps outer 4
+smart_gaps on
+
+
+# ------------------------------------------------------------
+# 16. SWAYFX VISUAL EFFECTS
+# ------------------------------------------------------------
+
+# Rounded corners
+corner_radius 8
+
+# Background blur
+blur enable
+blur_passes 2
+blur_radius 5
+blur_xray disable
+
+# Window shadows
+shadows enable
+shadows_on_csd enable
+shadow_blur_radius 15
+shadow_color #00000066
+
+# Dim inactive windows slightly
+default_dim_inactive 0.05
+
+# Animation
+animation_duration_ms 200
+
+# Load additional system configuration
+include /etc/sway/config.d/*
