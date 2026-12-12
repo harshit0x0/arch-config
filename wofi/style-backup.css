@@ -1,0 +1,65 @@
+window {
+margin: 0px;
+border: 2px solid #00e5ff;
+border-radius: 8px;
+background-color: rgba(49, 54, 59, 0.96);
+font-size: 14px;
+}
+
+#input {
+margin: 5px;
+padding: 8px 12px;
+border: none;
+color: #eff0f1;
+background-color: rgba(50, 50, 50, 0.85);
+}
+
+#inner-box {
+margin: 5px;
+border: none;
+background-color: transparent;
+}
+
+#outer-box {
+margin: 5px;
+border: none;
+background-color: transparent;
+}
+
+#scroll {
+margin: 0px;
+border: none;
+}
+
+#text {
+margin: 5px;
+padding: 6px 10px;
+border: none;
+color: #eff0f1;
+}
+
+#entry {
+padding: 8px 14px;
+} 
+
+#entry.activatable #text {
+color: #eff0f1;
+}
+
+#entry > * {
+color: #eff0f1;
+}
+
+#entry:selected {
+background: linear-gradient(to right, rgba(0, 229, 255, 0.18), rgba(49, 54, 59, 0));
+border-left: 3px solid #00e5ff;
+box-shadow: 2px 0 10px rgba(0, 229, 255, 0.5);
+}
+
+#entry #text {
+font-weight: 500;
+}
+
+#entry:selected #text {
+font-weight: bold;
+}

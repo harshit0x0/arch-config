@@ -79,6 +79,9 @@ font pango:monospace 12
 
 # Window borders
 smart_borders on
+# No title bars
+# default_border pixel 2
+# default_floating_border pixel 2
 
 
 # ============================================================
@@ -96,7 +99,7 @@ set $alabaster #dae3e5
 # border | background | text | indicator | child_border
 
 # Focused window
-client.focused          $blue      $ink       $alabaster $powder $blue
+client.focused          $blue      $powder $ink  $powder $blue
 
 # Focused window, inactive
 client.focused_inactive $palesky   $ink       $ink       $blue   $palesky
